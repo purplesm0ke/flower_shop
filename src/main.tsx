@@ -5,6 +5,7 @@ import App from "./App.tsx";
 import { BrowserRouter, Routes, Route } from "react-router";
 import FlowerCard from "./pages/FlowerCard/FlowerCard.tsx";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { Favourite } from "./pages/Favorite/Favourite.tsx";
 
 const queryClient = new QueryClient();
 
@@ -28,6 +29,11 @@ enableMocking().then(() => {
             <Route path='products'>
               <Route path=':id' element={<FlowerCard />} />
             </Route>
+          </Routes>
+
+          <Routes>
+            <Route path='/' element={<App />} />
+            <Route path='favourite' element={<Favourite />} />
           </Routes>
         </BrowserRouter>
       </QueryClientProvider>

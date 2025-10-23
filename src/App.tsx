@@ -8,6 +8,7 @@ import { PiFlowerLotusLight } from "react-icons/pi";
 import { Category } from "./components/Category/category.tsx";
 import { Spinner } from "./components/ui/spinner.tsx";
 import { useGetProductsPreview } from "./utils/api/hooks/useGetProductsPreview.ts";
+import { Link } from "react-router";
 
 function App() {
   const { data, isPending } = useGetProductsPreview();
@@ -52,7 +53,9 @@ function App() {
           <div>
             <div className='ICONS flex items-center justify-center gap-4 pt-3'>
               <SearchInput />
-              <FaRegHeart className='FaRegHeart' />
+              <Link to={`/favourite`}>
+                <FaRegHeart id='FaRegHeart_1' className='FaRegHeart' />
+              </Link>
               <IoCartOutline className='IoCartOutline text-green-600' />
             </div>
             <Category data={data} />

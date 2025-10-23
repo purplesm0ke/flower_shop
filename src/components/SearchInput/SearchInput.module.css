@@ -1,0 +1,11 @@
+.CiSearch{
+    position: absolute;
+    right: 1260px;
+    transform: translateY(-50%);
+    font-size: 20px;
+    top: 140px;
+
+}
+.inputSearch{
+    padding-right: 30px;
+}

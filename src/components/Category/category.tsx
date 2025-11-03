@@ -1,4 +1,4 @@
-import { FlowerCard } from "./ui/flower-card.tsx";
+import { FlowerCard } from "../ui/CARD/flower-card.tsx";
 import React from "react";
 
 export const Category = ({ data }) => {
@@ -15,6 +15,7 @@ export const Category = ({ data }) => {
                 title={product.title}
                 parts={product.parts}
                 id={product.id}
+                isFavourite={product?.isFavourite}
               />
             ))}
           </div>

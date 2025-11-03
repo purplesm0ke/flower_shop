@@ -9,6 +9,9 @@ import { Category } from "./components/Category/category.tsx";
 import { Spinner } from "./components/ui/spinner.tsx";
 import { useGetProductsPreview } from "./utils/api/hooks/useGetProductsPreview.ts";
 import { Link } from "react-router";
+import { FaHeart } from "react-icons/fa";
+import { FavouriteButton } from "./components/FavouriteButton/favourite-button.tsx";
+import React from "react";
 
 function App() {
   const { data, isPending } = useGetProductsPreview();
@@ -54,7 +57,7 @@ function App() {
             <div className='ICONS flex items-center justify-center gap-4 pt-3'>
               <SearchInput />
               <Link to={`/favourite`}>
-                <FaRegHeart id='FaRegHeart_1' className='FaRegHeart' />
+                <FaHeart className='text-red-500' />
               </Link>
               <IoCartOutline className='IoCartOutline text-green-600' />
             </div>

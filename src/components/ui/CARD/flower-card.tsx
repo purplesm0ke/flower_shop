@@ -1,8 +1,9 @@
-import { Card, CardContent, CardFooter } from "../../ui/card.tsx";
+import { Card, CardContent, CardFooter } from "../card.tsx";
 import React from "react";
-import { HoverCard, HoverCardContent, HoverCardTrigger } from "../../ui/hover-card.tsx";
+import { HoverCard, HoverCardContent, HoverCardTrigger } from "../hover-card.tsx";
 import { Link } from "react-router";
-import { CountCart } from "../../ui/count-cart.tsx";
+import { CountCart } from "../count-cart.tsx";
+import { FavouriteButton } from "../../FavouriteButton/favourite-button.tsx";
 
 interface FlowerCardProps {
   title: string;
@@ -10,15 +11,19 @@ interface FlowerCardProps {
   image: string;
   parts: string[];
   id: string;
+  isFavourite: boolean;
 }
 
-export const FlowerCard = ({ image, price, title, parts, id }: FlowerCardProps) => {
+export const FlowerCard = ({ image, price, title, parts, id, isFavourite }: FlowerCardProps) => {
   return (
     <HoverCard>
       <Link to={`/products/${id}`}>
         <HoverCardTrigger asChild className='h-full'>
           <Card className='flex w-full max-w-xl flex-col justify-between'>
             <CardContent>
+              <div className='ml-40'>
+                <FavouriteButton initialState={isFavourite} id={id} />
+              </div>
               <img src={image} alt={title} />
             </CardContent>
             <CardFooter className='flex flex-col gap-2'>
@@ -36,7 +41,7 @@ export const FlowerCard = ({ image, price, title, parts, id }: FlowerCardProps) 
               <p className='text-sm text-white'>{part}</p>
             ))}
           </div>
-          <div className='pb-4'>
+          <div className='pb-3'>
             <CountCart />
           </div>
         </div>

@@ -1,16 +1,16 @@
 import { http, HttpResponse } from "msw";
-import products from "./products";
+import { database } from "../database.ts";
 
 export const productHandler = [
   http.get("/products/preview", async () => {
-    return HttpResponse.json(products as Record<string, unknown>[]);
+    return HttpResponse.json(database as Record<string, unknown>[]);
   }),
   http.get<{ id: string }>("/products/:id", ({ params }) => {
     const { id } = params;
 
     // const product = products.map((product) => product.products.find((elem) => elem.id === id));
     let product;
-    for (let category of products) {
+    for (let category of database) {
       let temp = category.products.find((elem) => elem.id === id);
       if (temp) {
         product = temp;

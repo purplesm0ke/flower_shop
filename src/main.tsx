@@ -29,10 +29,6 @@ enableMocking().then(() => {
             <Route path='products'>
               <Route path=':id' element={<FlowerCard />} />
             </Route>
-          </Routes>
-
-          <Routes>
-            <Route path='/' element={<App />} />
             <Route path='favourite' element={<Favourite />} />
           </Routes>
         </BrowserRouter>
